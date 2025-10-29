@@ -1,7 +1,7 @@
 SupplierID:     S0647
-SupplierName:   Ah Boon Fresh Fruits
+SupplierName:   Ah Boon's Fresh Fruits
 ContactPerson:  Mr Ah Boon
-Phone:          0123456789
+Phone:          0178765435
 Email:          boonfreshfruits@gmail.com
 Address:        88, Jalan Ah Boon, Taman Ah Boon
 ~~~~~
@@ -40,17 +40,10 @@ Phone:          0123456732
 Email:          skibididoilot@gmail.com
 Address:        chat are we cooked?
 ~~~~~
-SupplierID:     S9036
-SupplierName:   Wolf Of Wall Street
-ContactPerson:  Barry Elen
-Phone:          0124463653
-Email:          iamnotascammer@gmail.com
-Address:        which part u don't understand in "Wall Street"?
-~~~~~
-SupplierID:     S0550
-SupplierName:   222222222222222222222222
-ContactPerson:  qqqqqqqqqqqqqqqqqqqqqqqqqqq
-Phone:          0122222222
-Email:          e2eeeee2@d.dee
-Address:        eeeeeeeeeeeeeeeee
+SupplierID:     S4145
+SupplierName:   abubakar1234
+ContactPerson:  abubakar1234
+Phone:          0123456777
+Email:          abubakar@gmail.com
+Address:        sdadasdasdasd
 ~~~~~

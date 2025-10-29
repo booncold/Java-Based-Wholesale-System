@@ -281,8 +281,9 @@ public class ReportPage {
             }
             List<PurchaseOrder> po_list = new PurchaseOrder().ListAll();
             po_list.removeIf(po -> !Objects.equals(po.getStatus(), selectedStatus) ||
-                    !po.getOrderDate().isAfter(startDate) ||
-                    !po.getOrderDate().isBefore(endDate));
+                    ((!po.getOrderDate().isAfter(startDate) ||
+                    !po.getOrderDate().isBefore(endDate)) &&
+                    !(po.getOrderDate().isEqual(startDate) && po.getOrderDate().isEqual(endDate))));
             
             StringBuilder poDetailsBuilder = new StringBuilder();
             int count = 1;
@@ -300,8 +301,9 @@ public class ReportPage {
 
             StringBuilder salesDetailsBuilder = new StringBuilder();
             List<Sales> sls_list = new Sales().ListAll();
-            sls_list.removeIf(sls -> !sls.getSalesDate().isAfter(startDate) ||
-                    !sls.getSalesDate().isBefore(endDate));
+            sls_list.removeIf(sls -> ((!sls.getSalesDate().isAfter(startDate) ||
+                    !sls.getSalesDate().isBefore(endDate)) &&
+                    !(sls.getSalesDate().isEqual(startDate) && sls.getSalesDate().isEqual(endDate))));
             List<Item_Sales> it_sls = new ArrayList<>();
             count = 1;
             for (Sales sls : sls_list) {

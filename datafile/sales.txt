@@ -1,0 +1,8 @@
+SalesID:        SL3073
+SalesDate:      2025-06-02
+SalesMgrID:     SM1253724128
+~~~~~
+SalesID:        SL7971
+SalesDate:      2025-06-03
+SalesMgrID:     SM0000000000
+~~~~~

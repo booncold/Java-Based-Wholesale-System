@@ -179,10 +179,10 @@ public class EditPurchaseOrder {
 
                 new PurchaseOrder().Modify(PO.getPurchaseOrderID(), PO);
                 dialog.dispose();
-                CustomComponents.CustomOptionPane.showErrorDialog(
+                CustomComponents.CustomOptionPane.showInfoDialog(
                         parent,
-                        "Successful!",
-                        "Yay",
+                        "Purchase Order modification successful!",
+                        "Notification",
                         new Color(209, 88, 128),
                         new Color(255, 255, 255),
                         new Color(237, 136, 172),

@@ -1,0 +1,72 @@
+PurchaseOrderID:     PO9116
+ItemID:              I8448
+SupplierID:          S0647
+PurchaseQuantity:    2
+TotalAmt:            222.0
+OrderDate:           2025-06-02
+PurchaseMgrID:       PM0971204357
+Status:              Paid
+~~~~~
+PurchaseOrderID:     PO0672
+ItemID:              I9109
+SupplierID:          S8390
+PurchaseQuantity:    12
+TotalAmt:            12.0
+OrderDate:           2025-06-02
+PurchaseMgrID:       PM0971204357
+Status:              Denied
+~~~~~
+PurchaseOrderID:     PO6248
+ItemID:              I8448
+SupplierID:          S0647
+PurchaseQuantity:    4
+TotalAmt:            444.0
+OrderDate:           2025-06-02
+PurchaseMgrID:       PM0971204357
+Status:              Paid
+~~~~~
+PurchaseOrderID:     PO7343
+ItemID:              I9402
+SupplierID:          S5085
+PurchaseQuantity:    11
+TotalAmt:            44.0
+OrderDate:           2025-06-02
+PurchaseMgrID:       PM0971204357
+Status:              Received
+~~~~~
+PurchaseOrderID:     PO8275
+ItemID:              I0895
+SupplierID:          S8390
+PurchaseQuantity:    10
+TotalAmt:            100.0
+OrderDate:           2025-06-02
+PurchaseMgrID:       PM0000000000
+Status:              Pending
+~~~~~
+PurchaseOrderID:     PO1058
+ItemID:              I7951
+SupplierID:          S8390
+PurchaseQuantity:    14
+TotalAmt:            14.0
+OrderDate:           2025-06-02
+PurchaseMgrID:       PM0000000000
+Status:              Pending
+~~~~~
+PurchaseOrderID:     PO7688
+ItemID:              I9402
+SupplierID:          S5085
+PurchaseQuantity:    667
+TotalAmt:            667.0
+OrderDate:           2025-06-02
+PurchaseMgrID:       PM0000000000
+Status:              Pending
+~~~~~
+PurchaseOrderID:     PO9201
+ItemID:              I9402
+SupplierID:          S5085
+PurchaseQuantity:    667
+TotalAmt:            667.0
+OrderDate:           2025-06-02
+PurchaseMgrID:       PM0971204357
+Status:              Pending
+~~~~~

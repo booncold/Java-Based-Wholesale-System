@@ -362,18 +362,9 @@ public class PurchaseOrderPage {
                             new Color(237, 136, 172),
                             new Color(255, 255, 255)
                     );
-                    case "Arrived" -> CustomComponents.CustomOptionPane.showErrorDialog(
+                    case "Received" -> CustomComponents.CustomOptionPane.showErrorDialog(
                             parent,
                             "The PO has Arrived can not modify!",
-                            "Error",
-                            new Color(209, 88, 128),
-                            new Color(255, 255, 255),
-                            new Color(237, 136, 172),
-                            new Color(255, 255, 255)
-                    );
-                    case "Completed" -> CustomComponents.CustomOptionPane.showErrorDialog(
-                            parent,
-                            "The PO has completed can not modify!",
                             "Error",
                             new Color(209, 88, 128),
                             new Color(255, 255, 255),
@@ -385,6 +376,9 @@ public class PurchaseOrderPage {
                                 table_purOrder.getColumnModel().getColumnIndex("PurchaseOrderID")).toString();
                         ModifyPO.UpdatePO(new PurchaseOrder().GetObjectByID(selected_id));
                         ModifyPO.ShowPage();
+                        purchaseOrder_List = new PurchaseOrder().ListAll();
+                        UpdatePOPages(purchaseOrder_List.size());
+                        UpdatePOTable(list_length, page_counter);
                     }
                 }
             }
@@ -415,17 +409,17 @@ public class PurchaseOrderPage {
                     table_purOrder.getColumnModel().getColumnIndex("Status")
             ).toString();
 
-            if (status.equals("Arrived")) {
+            if (status.equals("Received")) {
                 String selected_id = table_purOrder.getValueAt(
                         selectedRow,
                         table_purOrder.getColumnModel().getColumnIndex("PurchaseOrderID")
                 ).toString();
 
                 MakePayment.UpdatePO(new PurchaseOrder().GetObjectByID(selected_id));
-                boolean see = MakePayment.ShowPage();
-                if (see) {
-                    System.out.println("Payment interface displayed.");
-                }
+                MakePayment.ShowPage();
+                purchaseOrder_List = new PurchaseOrder().ListAll();
+                UpdatePOPages(purchaseOrder_List.size());
+                UpdatePOTable(list_length, page_counter);
             } else if(status.equals("Paid")) {
                 CustomComponents.CustomOptionPane.showErrorDialog(
                         parent,

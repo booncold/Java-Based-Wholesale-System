@@ -1,0 +1,4 @@
+SalesID:        SL7713
+SalesDate:      2025-06-02
+SalesMgrID:     SM0000000000
+~~~~~

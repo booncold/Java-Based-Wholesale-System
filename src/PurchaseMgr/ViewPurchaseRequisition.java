@@ -426,8 +426,9 @@ public class ViewPurchaseRequisition {
         delete1.addActionListener(_ -> {
             int selectedRow = table_pr.getSelectedRow();
             if (selectedRow != -1) {
-                selectedPRID = table_pr.getValueAt(selectedRow, 0).toString();
-                String status = getStatusFromFile(selectedPRID); // get PR status
+                selectedPRID = table_pr.getValueAt(selectedRow,
+                        table_pr.getColumnModel().getColumnIndex("Id")).toString();
+                String status = Integer.toString(new PurchaseRequisition().GetObjectByID(selectedPRID).getStatus());
 
                 if ("1".equalsIgnoreCase(status)) {
                     CustomComponents.CustomOptionPane.showErrorDialog(
@@ -443,6 +444,9 @@ public class ViewPurchaseRequisition {
                     AddPRtoPO.UpdatePurchaseReq(
                             new PurchaseRequisition().GetObjectByID(selectedPRID));
                     AddPRtoPO.ShowPage();
+                    pr_list = new PurchaseRequisition().ListAll();
+                    UpdatePages(pr_list.size());
+                    UpdateTable(list_length, page_counter);
                 }
             } else {
                 CustomComponents.CustomOptionPane.showErrorDialog(
@@ -558,31 +562,6 @@ public class ViewPurchaseRequisition {
                 merriweather.deriveFont(Font.PLAIN, (int) (base_size * 0.9)), mode);
         add.UpdateCustomButton(0, (int) (base_size * 0.9), null, 0);
         delete1.UpdateCustomButton(0, (int) (base_size * 0.9), null, 0);
-    }
-
-    static String getStatusFromFile(String poID) {
-        File file = new File(SystemEntities.pr_file);
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line;
-            boolean isTargetBlock = false;
-            while ((line = reader.readLine()) != null) {
-                if (line.startsWith("PurchaseReqID :")) {
-                    String currentPOID = line.split(":", 2)[1].trim();
-                    isTargetBlock = currentPOID.equals(poID);
-                }
-
-                if (isTargetBlock && line.startsWith("Status:")) {
-                    return line.split(":", 2)[1].trim();
-                }
-
-                if (line.trim().equals("~~~~~")) {
-                    isTargetBlock = false;
-                }
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return null;
     }
 
     private static String getDisplayStatus(LocalDate reqDate, int status) {

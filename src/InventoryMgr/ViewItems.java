@@ -355,6 +355,10 @@ public class ViewItems {
                     );
                     if (delete) {
                         new Item().Remove(selected_item);
+                        List<Item_Supplier> all_item_spl = new Item_Supplier().ListAllWithFilter(selected_item.getItemID());
+                        for (Item_Supplier it_spl : all_item_spl) {
+                            new Item_Supplier().Remove(it_spl);
+                        }
                         AllItems = new Item().ListAll();
                         UpdatePages(AllItems.size());
                         UpdateTable(list_length, page_counter);
@@ -404,11 +408,23 @@ public class ViewItems {
                 5, false, null, 0, 0,0);
         btnStockReport.setPreferredSize(new Dimension(165, 45));
         btnStockReport.addActionListener(_ -> {
-            int selectedRowIndex = table_item.getSelectedRow();
-            int columnIndex = table_item.getColumnModel().getColumnIndex("ItemID");
-            Object value = table_item.getValueAt(selectedRowIndex, columnIndex);
-            Item itm = new Item().GetObjectByID(value.toString());
-            StockReport.ShowPage(itm);
+            if (table_item.getSelectedRowCount() == 0) {
+                CustomComponents.CustomOptionPane.showErrorDialog(
+                        parent,
+                        "Please select an item!",
+                        "Error",
+                        new Color(209, 88, 128),
+                        Color.WHITE,
+                        new Color(237, 136, 172),
+                        Color.WHITE
+                );
+            } else {
+                int selectedRowIndex = table_item.getSelectedRow();
+                int columnIndex = table_item.getColumnModel().getColumnIndex("ItemID");
+                Object value = table_item.getValueAt(selectedRowIndex, columnIndex);
+                Item itm = new Item().GetObjectByID(value.toString());
+                StockReport.ShowPage(itm);
+            }
         });
         buttonPanel.add(btnStockReport, buttonGbc);
         EditItem.Loader(parent, merriweather);

@@ -2,7 +2,6 @@ package InventoryMgr;
 
 import Admin.*;
 import Classes.*;
-import SalesMgr.AddNewItem;
 
 import javax.swing.*;
 import javax.swing.text.*;
@@ -15,7 +14,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.util.List;
-
 
 public class EditItem {
     private static JFrame parent;

@@ -89,11 +89,13 @@ public class Item_Supplier implements SystemEntities<Item_Supplier> {
     }
 
     public Item_Supplier GetWithBoth(String ItemID, String SupplierID) {
-        List<Item_Supplier> byItem = ListAllWithFilter(ItemID);
-        List<Item_Supplier> bySupplier = ListAllWithType(SupplierID);
-        List<Item_Supplier> common = new ArrayList<>(byItem);
-        common.retainAll(bySupplier);
-        return common.getFirst();
+        List<Item_Supplier> allItemSupplier = ListAll();
+        for (Item_Supplier it_sls : allItemSupplier) {
+            if (Objects.equals(it_sls.ItemID, ItemID) && Objects.equals(it_sls.SupplierID, SupplierID)) {
+                return it_sls;
+            }
+        }
+        return null;
     }
 
     @Override

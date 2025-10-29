@@ -230,7 +230,7 @@ public class MakePayment {
                     updatedStatus
             );
             new PurchaseOrder().Modify(current_PO.getPurchaseOrderID(), po);
-            CustomComponents.CustomOptionPane.showErrorDialog(
+            CustomComponents.CustomOptionPane.showInfoDialog(
                     parent,
                     "Payment successfully!",
                     "Payment",

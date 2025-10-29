@@ -1,0 +1,40 @@
+PurchaseReqID :      PR9676
+ItemID:              I6502
+SupplierID:          S0647
+Quantity:            100
+ReqDate:             2025-06-02
+SalesMgrID:          SM0000000000
+Status:              1
+~~~~~
+PurchaseReqID :      PR5551
+ItemID:              I7951
+SupplierID:          S8390
+Quantity:            14
+ReqDate:             2025-06-02
+SalesMgrID:          SM1253724128
+Status:              0
+~~~~~
+PurchaseReqID :      PR0727
+ItemID:              I0895
+SupplierID:          S8390
+Quantity:            10
+ReqDate:             2025-06-02
+SalesMgrID:          SM1253724128
+Status:              0
+~~~~~
+PurchaseReqID :      PR0220
+ItemID:              I9402
+SupplierID:          S5085
+Quantity:            1
+ReqDate:             2025-06-02
+SalesMgrID:          SM1253724128
+Status:              0
+~~~~~
+PurchaseReqID :      PR2112
+ItemID:              I8448
+SupplierID:          S0647
+Quantity:            2
+ReqDate:             2025-06-02
+SalesMgrID:          SM1253724128
+Status:              1
+~~~~~

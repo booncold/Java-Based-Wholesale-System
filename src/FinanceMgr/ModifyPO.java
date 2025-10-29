@@ -262,7 +262,7 @@ public class ModifyPO {
             );
 
             new PurchaseOrder().Modify(current_PO.getPurchaseOrderID(), po);
-            CustomComponents.CustomOptionPane.showErrorDialog(
+            CustomComponents.CustomOptionPane.showInfoDialog(
                     parent,
                     "Updated successfully!",
                     "Update",

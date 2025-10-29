@@ -204,7 +204,7 @@ public class PurchaseOrder implements SystemEntities<PurchaseOrder> {
     public PurchaseOrder GetObjectByID(String id) {
         List<PurchaseOrder> allPO = ListAll();
         for (PurchaseOrder po : allPO){
-            if (Objects.equals(po.SupplierID, id)){
+            if (Objects.equals(po.PurchaseOrderID, id)){
                 return po;
             }
         }

@@ -265,6 +265,11 @@ public class InventoryHome {
             profileIcon2.UpdateSize((int) (finalBase_size * 2.5));
             profile_drop.UpdateSize(top_bar.getHeight() / 2, top_bar.getHeight());
             profile.setSize(profileIcon1.getIconWidth(), profileIcon1.getIconHeight());
+            switch (indicator) {
+                case 1:
+                    Profile.UpdateComponentSize(finalBase_size);
+                    break;
+            }
         });
     }
 }

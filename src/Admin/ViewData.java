@@ -40,7 +40,7 @@ public class ViewData {
     }
 
     public static void ShowPage() {
-        JDialog dialog = new JDialog(parent, "Data Transfer", true);
+        JDialog dialog = new JDialog(parent, "View related data", true);
         dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         dialog.setSize(parent.getWidth() / 2, (int) (parent.getHeight() / 1.5));
         dialog.setResizable(false);
@@ -64,7 +64,7 @@ public class ViewData {
         gbc.gridy = 0;
         gbc.gridwidth = 2;
         gbc.insets = new Insets(10, 10, 10, 0);
-        JLabel title = new JLabel("Please select the account and data to transfer.");
+        JLabel title = new JLabel("Related Records For The Account:");
         title.setOpaque(false);
         title.setFont(merriweather.deriveFont(Font.BOLD, (float) (base_size * 1.1)));
         panel.add(title, gbc);

@@ -18,10 +18,6 @@ public interface SystemEntities<T> {
             "^(?!\\.)(?!.*\\.\\.)([a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(\\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*)"
                     + "@([a-zA-Z0-9.-]+)\\.([a-zA-Z]{2,})$";
     final String phone_regex = "^01[0-9]{8}$";
-    final String upper_regex = ".*[A-Z].*";
-    final String lower_regex = ".*[a-z].*";
-    final String digit_regex = ".*\\d.*";
-    final String special_regex = ".*[!@#$%^&*()\\-+].*";
 
     public String IdMaker();
     public String IdMakerWithType(String type);

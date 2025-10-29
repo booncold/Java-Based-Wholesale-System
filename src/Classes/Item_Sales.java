@@ -117,11 +117,13 @@ public class Item_Sales implements SystemEntities<Item_Sales> {
     }
 
     public Item_Sales GetWithBoth(String ItemID, String SalesID) {
-        List<Item_Sales> byItem = ListAllWithFilter(ItemID);
-        List<Item_Sales> bySales = ListAllWithType(SalesID);
-        List<Item_Sales> common = new ArrayList<>(byItem);
-        common.retainAll(bySales);
-        return common.getFirst();
+        List<Item_Sales> allItemSales = ListAll();
+        for (Item_Sales it_sls : allItemSales) {
+            if (Objects.equals(it_sls.ItemID, ItemID) && Objects.equals(it_sls.SalesID, SalesID)) {
+                return it_sls;
+            }
+        }
+        return null;
     }
 
     @Override

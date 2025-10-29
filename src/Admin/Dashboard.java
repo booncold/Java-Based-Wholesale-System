@@ -262,7 +262,7 @@ public class Dashboard {
         igbc.weightx = 1;
         int low_counter = 0;
         for (Item item: allItem) {
-            if (item.getStockCount() < item.getThreshold()) { low_counter += 1; }
+            if (item.getStockCount() <= item.getThreshold()) { low_counter += 1; }
         }
         sizes = new float[]{34f, 12f};
         texts = new String[]{(low_counter > 0) ? Integer.toString(low_counter) : "---", "Low Stock Alerts"};
@@ -514,8 +514,10 @@ public class Dashboard {
         List<Double> sortedValues = new ArrayList<>();
         sortedLabels = new ArrayList<>();
         for (Pair p : pairs) {
-            sortedValues.add(p.value);
-            sortedLabels.add(p.label);
+            if (p.value > 0) {
+                sortedValues.add(p.value);
+                sortedLabels.add(p.label);
+            }
         }
         List<Double> result1 = new ArrayList<>();
         List<String> result2 = new ArrayList<>();
@@ -528,8 +530,14 @@ public class Dashboard {
                 remainingSum += sortedValues.get(i);
             }
         }
-        result1.add(remainingSum);
-        result2.add("Category: All of the others\nSold Quantity: ");
+        if (remainingSum > 0) {
+            result1.add(remainingSum);
+            result2.add("Category: All of the others\nSold Quantity: ");
+        }
+        if (result1.isEmpty()) {
+            result1.add(0d);
+            result2.add("Category: None\nSold Quantity: ");
+        }
         igbc.gridy = 1;
         igbc.weighty = 6;
         igbc.insets = new Insets(0, 0, 20, 0);

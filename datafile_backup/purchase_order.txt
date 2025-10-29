@@ -1,0 +1,27 @@
+PurchaseOrderID:     PO9116
+ItemID:              I8448
+SupplierID:          S0647
+PurchaseQuantity:    2
+TotalAmt:            222.0
+OrderDate:           2025-06-02
+PurchaseMgrID:       PM0971204357
+Status:              Paid
+~~~~~
+PurchaseOrderID:     PO0672
+ItemID:              I9109
+SupplierID:          S8390
+PurchaseQuantity:    12
+TotalAmt:            12.0
+OrderDate:           2025-06-02
+PurchaseMgrID:       PM0971204357
+Status:              Denied
+~~~~~
+PurchaseOrderID:     PO6248
+ItemID:              I8448
+SupplierID:          S0647
+PurchaseQuantity:    4
+TotalAmt:            444.0
+OrderDate:           2025-06-02
+PurchaseMgrID:       PM0971204357
+Status:              Pending
+~~~~~

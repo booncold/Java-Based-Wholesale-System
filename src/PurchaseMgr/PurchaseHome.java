@@ -4,6 +4,7 @@ import Admin.*;
 import Classes.CustomComponents;
 import Classes.User;
 import InventoryMgr.InventoryHome;
+import SalesMgr.SalesDashboard;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -230,7 +231,6 @@ public class PurchaseHome {
         ViewSuppliers.Loader(parent, merriweather, content);
         ViewPurchaseRequisition.Loader(parent, merriweather, content);
         GenPurchaseOrder.Loader(parent, merriweather, content, current_user);
-        PurchaseOrderDetails.Loader(parent, merriweather);
         PurchaseRequisitionDetails.Loader(parent, merriweather);
         ItemDetails.Loader(parent, merriweather);
         SupplierDetails.Loader(parent, merriweather);
@@ -292,6 +292,11 @@ public class PurchaseHome {
             profileIcon2.UpdateSize((int) (finalBase_size * 2.5));
             profile_drop.UpdateSize(top_bar.getHeight() / 2, top_bar.getHeight());
             profile.setSize(profileIcon1.getIconWidth(), profileIcon1.getIconHeight());
+            switch (indicator) {
+                case 1:
+                    Profile.UpdateComponentSize(finalBase_size);
+                    break;
+            }
         });
     }
 }

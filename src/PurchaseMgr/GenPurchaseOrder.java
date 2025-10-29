@@ -2,6 +2,8 @@ package PurchaseMgr;
 
 import Admin.*;
 import Classes.*;
+import SalesMgr.PurchaseOrderMng;
+import SalesMgr.ViewPurchaseOrder;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -374,8 +376,10 @@ public class GenPurchaseOrder {
                 Main.transparent, 0, 16, Main.transparent, false, 5, false,
                 null, 0, 0, 0);
         add.addActionListener(_ -> {
-            AddPurchaseOrder.Loader(parent, merriweather, current_user);
             AddPurchaseOrder.ShowPage();
+            po_list = new PurchaseOrder().ListAll();
+            UpdatePages(po_list.size());
+            UpdateTable(list_length, page_counter);
         });
         button_panel1.add(add, ii_gbc);
 
@@ -399,7 +403,8 @@ public class GenPurchaseOrder {
             } else {
                 String selected_id = table_po.getValueAt(table_po.getSelectedRow(),
                         table_po.getColumnModel().getColumnIndex("Id")).toString();
-                PurchaseOrderDetails.UpdatePurchaseOrder(new PurchaseOrder().GetObjectByID(selected_id));
+                PurchaseOrder selectedPO = new PurchaseOrder().GetObjectByID(selected_id);
+                PurchaseOrderDetails.UpdatePurchaseOrder(selectedPO);
                 PurchaseOrderDetails.ShowPage();
             }
         });
@@ -424,14 +429,13 @@ public class GenPurchaseOrder {
                 );
             } else {
                 int selectedRow = table_po.getSelectedRow();
-                String selected_id = table_po.getValueAt(selectedRow,
+                String selectedPOID = table_po.getValueAt(selectedRow,
                         table_po.getColumnModel().getColumnIndex("Id")).toString();
-                String selectedPOID = table_po.getValueAt(selectedRow, 0).toString();
                 String status = new PurchaseOrder().GetObjectByID(selectedPOID).getStatus();
 
                 if ("Pending".equalsIgnoreCase(status)) {
                     EditPurchaseOrder.UpdatePurchaseOrder(
-                            new PurchaseOrder().GetObjectByID(selected_id));
+                            new PurchaseOrder().GetObjectByID(selectedPOID));
                     EditPurchaseOrder.ShowPage();
                     po_list = new PurchaseOrder().ListAll();
                     UpdatePages(po_list.size());
@@ -462,7 +466,8 @@ public class GenPurchaseOrder {
         delete1.addActionListener(_ -> {
             if (table_po.getSelectedRowCount() > 0){
                 int selectedRow = table_po.getSelectedRow();
-                String selectedPOID = table_po.getValueAt(selectedRow, 0).toString();
+                String selectedPOID = table_po.getValueAt(selectedRow,
+                        table_po.getColumnModel().getColumnIndex("Id")).toString();
                 String status = new PurchaseOrder().GetObjectByID(selectedPOID).getStatus();
 
                 if ("Approved".equalsIgnoreCase(status) || "Arrived".equalsIgnoreCase(status) || "Paid".equalsIgnoreCase(status)) {
@@ -483,6 +488,15 @@ public class GenPurchaseOrder {
 
                 if (confirm == JOptionPane.YES_OPTION) {
                     new PurchaseOrder().Remove(new PurchaseOrder().GetObjectByID(selectedPOID));
+                    CustomComponents.CustomOptionPane.showInfoDialog(
+                            parent,
+                            "Successfully deleted!",
+                            "Notification",
+                            new Color(88, 149, 209),
+                            new Color(255, 255, 255),
+                            new Color(125, 178, 228),
+                            new Color(255, 255, 255)
+                    );
                     po_list = new PurchaseOrder().ListAll();
                     UpdatePages(po_list.size());
                     UpdateTable(list_length, page_counter);
@@ -497,6 +511,9 @@ public class GenPurchaseOrder {
             }
         });
         button_panel1.add(delete1, ii_gbc);
+        AddPurchaseOrder.Loader(parent, merriweather, current_user);
+        EditPurchaseOrder.Loader(parent, merriweather, current_user);
+        PurchaseOrderDetails.Loader(parent, merriweather);
     }
 
     public static void UpdateTable(int length, int page) {

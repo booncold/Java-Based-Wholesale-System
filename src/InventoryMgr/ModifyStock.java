@@ -6,6 +6,7 @@ import Classes.*;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+import java.util.Objects;
 
 public class ModifyStock {
 
@@ -69,9 +70,11 @@ public class ModifyStock {
         Object[][] data = new Object[ListPo.size()][titles.length];
         int counter = 0;
         for (PurchaseOrder purchaseOrder : ListPo) {
-            data[counter] = new Object[]{purchaseOrder.getPurchaseOrderID(), purchaseOrder.getItemID(), purchaseOrder.getPurchaseQuantity(),
-                    purchaseOrder.getSupplierID(), purchaseOrder.getOrderDate(), purchaseOrder.getPurchaseMgrID(), purchaseOrder.getStatus()};
-            counter += 1;
+            if (Objects.equals(purchaseOrder.getStatus(), "Approved")) {
+                data[counter] = new Object[]{purchaseOrder.getPurchaseOrderID(), purchaseOrder.getItemID(), purchaseOrder.getPurchaseQuantity(),
+                        purchaseOrder.getSupplierID(), purchaseOrder.getOrderDate(), purchaseOrder.getPurchaseMgrID(), purchaseOrder.getStatus()};
+                counter += 1;
+            }
         }
 
         gbc.gridy++;
@@ -130,24 +133,32 @@ public class ModifyStock {
             BtnAdd.setPreferredSize(new Dimension(250, 45));
             BtnAdd.addActionListener(_ -> {
                 try {
-                    int selectedRowIndex = POTable.getSelectedRow();
-                    Object value = POTable.getValueAt(selectedRowIndex, 0);
+                    Object value = POTable.getValueAt(POTable.getSelectedRow(),
+                            POTable.getColumnModel().getColumnIndex("PurchaseOrderID")).toString();
                     PurchaseOrder selectedPO = new PurchaseOrder().GetObjectByID(value.toString());
-                    boolean mark = MarkPOReceived(selectedPO);
-                    if (!mark) {
-                        CustomComponents.CustomOptionPane.showErrorDialog(parent, "Something went wrong while processing this Purchase Order", "Error",
+                    if (!Objects.equals(selectedPO.getStatus(), "Approved")) {
+                        CustomComponents.CustomOptionPane.showErrorDialog(parent, "You can only mark approved order!", "Error",
                                 new Color(209, 88, 128),
                                 new Color(255, 255, 255),
                                 new Color(237, 136, 172),
                                 new Color(255, 255, 255));
-                        dialog.dispose();
                     } else {
-                        CustomComponents.CustomOptionPane.showInfoDialog(parent, "Successfully updated stock count!", "Completed",
-                                new Color(209, 88, 128),
-                                new Color(255, 255, 255),
-                                new Color(237, 136, 172),
-                                new Color(255, 255, 255));
-                        dialog.dispose();
+                        boolean mark = MarkPOReceived(selectedPO);
+                        if (!mark) {
+                            CustomComponents.CustomOptionPane.showErrorDialog(parent, "Something went wrong while processing this Purchase Order", "Error",
+                                    new Color(209, 88, 128),
+                                    new Color(255, 255, 255),
+                                    new Color(237, 136, 172),
+                                    new Color(255, 255, 255));
+                            dialog.dispose();
+                        } else {
+                            CustomComponents.CustomOptionPane.showInfoDialog(parent, "Successfully updated stock count!", "Completed",
+                                    new Color(209, 88, 128),
+                                    new Color(255, 255, 255),
+                                    new Color(237, 136, 172),
+                                    new Color(255, 255, 255));
+                            dialog.dispose();
+                        }
                     }
                 } catch (Exception e){
                     CustomComponents.CustomOptionPane.showErrorDialog(parent, "You might want to select something before doing this", "Invalid selection",
@@ -175,6 +186,9 @@ public class ModifyStock {
     static boolean MarkPOReceived(PurchaseOrder po) {
         po.setStatus("Received");
         new PurchaseOrder().Modify(po.getPurchaseOrderID(), po);
+        Item item = new Item().GetObjectByID(po.getItemID());
+        item.setStockCount(item.getStockCount() + po.getPurchaseQuantity());
+        new Item().Modify(po.getItemID(), item);
         return true;
     }
 }

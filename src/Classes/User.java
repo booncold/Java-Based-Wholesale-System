@@ -393,8 +393,8 @@ public class User implements SystemEntities<User> {
     }
 
     public boolean PasswordChecker(String password) {
-        return password.matches(upper_regex) && password.matches(lower_regex) &&
-                password.matches(digit_regex) && password.matches(special_regex);
+        return password.matches(".*[A-Z].*") && password.matches(".*[a-z].*") &&
+                password.matches(".*\\d.*") && password.matches(".*[!@#$%^&*()\\-+].*");
     }
 
     @Override

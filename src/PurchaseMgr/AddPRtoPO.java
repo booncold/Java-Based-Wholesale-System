@@ -179,8 +179,17 @@ public class AddPRtoPO {
 
                 new PurchaseOrder().AddNew(PO);
                 current_pr.setStatus(1);
-                new PurchaseRequisition().Modify(current_pr.getItemID(), current_pr);
+                new PurchaseRequisition().Modify(current_pr.getPurchaseReqID(), current_pr);
 
+                CustomComponents.CustomOptionPane.showInfoDialog(
+                        parent,
+                        "Successfully added!",
+                        "Notification",
+                        new Color(88, 149, 209),
+                        new Color(255, 255, 255),
+                        new Color(125, 178, 228),
+                        new Color(255, 255, 255)
+                );
                 dialog.dispose();
 
             } catch (NumberFormatException ex) {

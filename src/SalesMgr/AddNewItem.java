@@ -426,7 +426,6 @@ public class AddNewItem {
                 }
             }
         });
-        ((AbstractDocument) supplierName.getDocument()).setDocumentFilter(new AlphaNumericFilter());
         inner6.add(supplierName, igbc);
 
         CustomComponents.CustomXIcon icon_clear1 = new CustomComponents.CustomXIcon((int) (base_size * 0.8), 3,
@@ -589,7 +588,7 @@ public class AddNewItem {
                     if (spl == null) {
                         CustomComponents.CustomOptionPane.showErrorDialog(
                                 parent,
-                                "Supplier not found! PLease add supplier!",
+                                "Supplier not found! Please add supplier!",
                                 "Error",
                                 new Color(209, 88, 128),
                                 new Color(255, 255, 255),

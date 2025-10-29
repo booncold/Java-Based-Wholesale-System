@@ -248,14 +248,11 @@ public class SalesHome {
 
         Profile.Loader(merriweather, boldonse, content, current_user);
         ItemMng.Loader(parent, merriweather, content);
-//        SalesDashboard.Loader(parent, merriweather, boldonse, content, current_user);
+        SalesDashboard.Loader(parent, merriweather, boldonse, content, current_user);
         SupplierMng.Loader(parent, merriweather, content);
-//        DailySalesMng.Loader(parent, merriweather, boldonse, content, current_user);
-//        PurchaseRequisitionMng.Loader(parent, merriweather, boldonse, content, current_user);
-//        PurchaseOrderMng.Loader(parent, merriweather, boldonse, content, current_user);
-//        PurchaseOrderDetails.Loader(parent, merriweather, boldonse, content, null);
-//        PurchaseRequisitionDetails.Loader(parent, merriweather, boldonse, content, null);
-//        EditPurchaseRequisition.Loader(parent, merriweather, boldonse, content, current_user, null);
+        DailySalesMng.Loader(parent, merriweather, boldonse, content, current_user);
+        PurchaseRequisitionMng.Loader(parent, merriweather, boldonse, content, current_user);
+        PurchaseOrderMng.Loader(parent, merriweather, boldonse, content, current_user);
         PageChanger();
     }
 
@@ -269,9 +266,12 @@ public class SalesHome {
         SupplierMng.list_length = 10;
         SupplierMng.page_counter = 0;
         SupplierMng.mode = 1;
+        DailySalesMng.list_length = 10;
+        DailySalesMng.page_counter = 0;
+        DailySalesMng.mode = 1;
         switch (indicator) {
             case 0:
-//                SalesDashboard.ShowPage();
+                SalesDashboard.ShowPage();
                 title.setText(String.format("<html>Welcome, Sales Manager <i>- %s</i></html>",
                         Home.current_user.getFullName()));
                 break;
@@ -287,18 +287,18 @@ public class SalesHome {
                 SupplierMng.ShowPage();
                 title.setText("Supplier Management Page");
                 break;
-//            case 4:
-//                DailySalesMng.ShowPage();
-//                title.setText("Daily Item-Wise Sales Management Page");
-//                break;
-//            case 5:
-//                PurchaseRequisitionMng.ShowPage();
-//                title.setText("Purchase Requisition Management Page");
-//                break;
-//            case 6:
-//                PurchaseOrderMng.ShowPage();
-//                title.setText("Purchase Order Management Page");
-//                break;
+            case 4:
+                DailySalesMng.ShowPage();
+                title.setText("Daily Item-Wise Sales Management Page");
+                break;
+            case 5:
+                PurchaseRequisitionMng.ShowPage();
+                title.setText("Purchase Requisition Management Page");
+                break;
+            case 6:
+                PurchaseOrderMng.ShowPage();
+                title.setText("Purchase Order Management Page");
+                break;
         }
         UpdateComponentSize(parent.getWidth(), parent.getHeight());
     }
@@ -326,27 +326,27 @@ public class SalesHome {
             profile_drop.UpdateSize(top_bar.getHeight() / 2, top_bar.getHeight());
             profile.setSize(profileIcon1.getIconWidth(), profileIcon1.getIconHeight());
             switch (indicator) {
-//                case 0:
-//                    SalesDashboard.UpdateComponentSize(finalBase_size);
-//                    break;
-//                case 1:
-//                    Profile.UpdateComponentSize(finalBase_size);
-//                    break;
-//                case 2:
-//                    ItemMng.UpdateComponentSize(finalBase_size);
-//                    break;
-//                case 3:
-//                    SupplierMng.UpdateComponentSize(finalBase_size);
-//                    break;
-//                case 4:
-//                    DailySalesMng.UpdateComponentSize(finalBase_size);
-//                    break;
-//                case 5:
-//                    PurchaseRequisitionMng.UpdateComponentSize(finalBase_size);
-//                    break;
-//                case 6:
-//                    PurchaseOrderMng.UpdateComponentSize(finalBase_size);
-//                    break;
+                case 0:
+                    SalesDashboard.UpdateComponentSize(finalBase_size);
+                    break;
+                case 1:
+                    Profile.UpdateComponentSize(finalBase_size);
+                    break;
+                case 2:
+                    ItemMng.UpdateComponentSize(finalBase_size);
+                    break;
+                case 3:
+                    SupplierMng.UpdateComponentSize(finalBase_size);
+                    break;
+                case 4:
+                    DailySalesMng.UpdateComponentSize(finalBase_size);
+                    break;
+                case 5:
+                    PurchaseRequisitionMng.UpdateComponentSize(finalBase_size);
+                    break;
+                case 6:
+                    PurchaseOrderMng.UpdateComponentSize(finalBase_size);
+                    break;
             }
         });
     }

@@ -1,0 +1,12 @@
+PaymentID:           PY8482
+PurchaseOrderID:     PO9116
+Amount:              222.0
+PaymentDate:         2025-06-02
+FinanceMgrID:        FM0121241241
+~~~~~
+PaymentID:           PY6379
+PurchaseOrderID:     PO6248
+Amount:              444.0
+PaymentDate:         2025-06-02
+FinanceMgrID:        FM4650604091
+~~~~~

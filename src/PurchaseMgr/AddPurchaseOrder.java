@@ -176,6 +176,15 @@ public class AddPurchaseOrder {
                         "Pending"
                 );
                 new PurchaseOrder().AddNew(PO);
+                CustomComponents.CustomOptionPane.showInfoDialog(
+                        parent,
+                        "Successfully added!",
+                        "Notification",
+                        new Color(88, 149, 209),
+                        new Color(255, 255, 255),
+                        new Color(125, 178, 228),
+                        new Color(255, 255, 255)
+                );
                 dialog.dispose();
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(dialog, "Please enter valid numbers for quantity and price.",

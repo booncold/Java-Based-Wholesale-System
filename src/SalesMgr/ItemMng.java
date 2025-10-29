@@ -396,9 +396,8 @@ public class ItemMng {
                 Item selected_item = new Item().GetObjectByID(selected_id);
 
                 if (selected_item != null) {
-//                    EditNewItem.Loader(parent, merriweather, boldonse, content, current_user, selected_item);
-//                    EditNewItem.ShowPage();
-
+                    EditItem.UpdateItem(selected_item);
+                    EditItem.ShowPage();
                     AllItems = new Item().ListAll();
                     UpdatePages(AllItems.size());
                     UpdateTable(list_length, page_counter);
@@ -442,20 +441,11 @@ public class ItemMng {
                         table_item.getColumnModel().getColumnIndex("ItemID")
                 ).toString();
 
-                Item selected_item = null;
-                for (Item item : AllItems) {
-                    if (item.getItemID().equals(selected_id)) {
-                        selected_item = item;
-                        break;
-                    }
-                }
+                Item selected_item = new Item().GetObjectByID(selected_id);
 
                 if (selected_item != null) {
-//                    ViewItem.Loader(parent, merriweather, boldonse, content, selected_item);
-//                    boolean see = ViewItem.ShowPage();
-//                    if (see) {
-//                        System.out.println("Item viewed.");
-//                    }
+                    ViewItem.UpdateItem(selected_item);
+                    ViewItem.ShowPage();
                 } else {
                     CustomComponents.CustomOptionPane.showErrorDialog(
                             parent,
@@ -577,9 +567,7 @@ public class ItemMng {
                         new Color(255, 255, 255)
                 );
             } else {
-
                 List<String> ids = new ArrayList<>(deleting_id);
-
                 List<Item> itemsToDelete = new ArrayList<>();
                 for (String itemId : ids) {
                     Item item = new Item().GetObjectByID(itemId);
@@ -587,64 +575,72 @@ public class ItemMng {
                         itemsToDelete.add(item);
                     }
                 }
+                for (Item i : itemsToDelete) {
+                    List<PurchaseRequisition> pr_list = new PurchaseRequisition().ListAll();
+                    pr_list.removeIf(pr -> !Objects.equals(pr.getItemID(), i.getItemID()));
+                    List<PurchaseOrder> po_list = new PurchaseOrder().ListAll();
+                    po_list.removeIf(po -> !Objects.equals(po.getItemID(), i.getItemID()));
+                    List<Item_Sales> item_salesList = new Item_Sales().ListAllWithFilter(i.getItemID());
+                    if (!pr_list.isEmpty() || !po_list.isEmpty() || !item_salesList.isEmpty()) {
+                        CustomComponents.CustomOptionPane.showErrorDialog(
+                                parent,
+                                "This item(s) have related records!",
+                                "Error",
+                                new Color(209, 88, 128),
+                                Color.WHITE,
+                                new Color(237, 136, 172),
+                                Color.WHITE
+                        );
+                        return;
+                    }
+                }
+                DeleteItem.UpdateItem(itemsToDelete);
+                boolean delete = DeleteItem.ShowPage();
+                if (delete) {
+                    deleting = false;
+                    AllItems = new Item().ListAll();
+                    deleting_id.clear();
 
-                List<Item_Supplier> d_itemSuppliers = new Item_Supplier().GetObjectsByIDS(ids);
-//                DeleteItem.UpdateItemSupplier(d_itemSuppliers);
-//                DeleteItem.Loader(parent, merriweather, boldonse, content, itemsToDelete);
+                    btnView.setEnabled(true);
+                    btnAdd.setEnabled(true);
+                    btnEdit.setEnabled(true);
+                    btnView.setVisible(true);
+                    cancel_delete.setVisible(false);
 
-//                boolean delete = DeleteItem.ShowPage();
-//                if (delete) {
-//                    deleting = false;
-//
-//                    for (String itemId : ids) {
-//                        new Item().Remove(new Item().GetObjectByID(itemId));
-//                    }
-//
-//                    for (Item_Supplier itemSupplier : d_itemSuppliers) {
-//                        new Item_Supplier().Remove(itemSupplier);
-//                    }
-//
-//                    AllItems = new Item().ListAll();
-//                    deleting_id.clear();
-//
-//                    btnView.setEnabled(true);
-//                    btnAdd.setEnabled(true);
-//                    btnEdit.setEnabled(true);
-//                    btnView.setVisible(true);
-//                    cancel_delete.setVisible(false);
-//
-//                    btnView.UpdateColor(new Color(255, 255, 255), new Color(255, 255, 255),
-//                            new Color(225, 108, 150), new Color(237, 136, 172),
-//                            Main.transparent);
-//                    btnAdd.UpdateColor(new Color(255, 255, 255), new Color(255, 255, 255),
-//                            new Color(209, 88, 128), new Color(237, 136, 172),
-//                            Main.transparent);
-//                    btnEdit.UpdateColor(new Color(255, 255, 255), new Color(255, 255, 255),
-//                            new Color(225, 108, 150), new Color(237, 136, 172),
-//                            Main.transparent);
-//
-//                    table_item.SetColors(Color.BLACK, Color.BLACK, Color.WHITE, new Color(212, 212, 212));
-//                    mode = 1;
-//                    table_item.SetChanges(merriweather.deriveFont(Font.BOLD, 18),
-//                            merriweather.deriveFont(Font.PLAIN, 16), mode);
-//
-//                    scrollPane1.UpdateBorder(1, new Color(202, 202, 202), Main.transparent,
-//                            Main.transparent, Main.transparent, Main.transparent);
-//                    filter = 0;
-//                    page_counter = 0;
-//                    UpdatePages(list_length);
-//                    pages.setSelectedIndex(0);
-//                    UpdatePages(AllItems.size());
-//                    UpdateTable(list_length, page_counter);
-//
-//                    btnDelete2.setVisible(false);
-//                    btnDelete1.setVisible(true);
-//                }
+                    btnView.UpdateColor(new Color(255, 255, 255), new Color(255, 255, 255),
+                            new Color(225, 108, 150), new Color(237, 136, 172),
+                            Main.transparent);
+                    btnAdd.UpdateColor(new Color(255, 255, 255), new Color(255, 255, 255),
+                            new Color(209, 88, 128), new Color(237, 136, 172),
+                            Main.transparent);
+                    btnEdit.UpdateColor(new Color(255, 255, 255), new Color(255, 255, 255),
+                            new Color(225, 108, 150), new Color(237, 136, 172),
+                            Main.transparent);
+
+                    table_item.SetColors(Color.BLACK, Color.BLACK, Color.WHITE, new Color(212, 212, 212));
+                    mode = 1;
+                    table_item.SetChanges(merriweather.deriveFont(Font.BOLD, 18),
+                            merriweather.deriveFont(Font.PLAIN, 16), mode);
+
+                    scrollPane1.UpdateBorder(1, new Color(202, 202, 202), Main.transparent,
+                            Main.transparent, Main.transparent, Main.transparent);
+                    page_counter = 0;
+                    UpdatePages(list_length);
+                    pages.setSelectedIndex(0);
+                    UpdatePages(AllItems.size());
+                    UpdateTable(list_length, page_counter);
+
+                    btnDelete2.setVisible(false);
+                    btnDelete1.setVisible(true);
+                }
             }
         });
         btnDelete2.setVisible(false);
         buttonPanel.add(btnDelete2, ii_gbc);
         AddNewItem.Loader(parent, merriweather);
+        EditItem.Loader(parent, merriweather);
+        ViewItem.Loader(parent, merriweather);
+        DeleteItem.Loader(parent, merriweather);
     }
 
 

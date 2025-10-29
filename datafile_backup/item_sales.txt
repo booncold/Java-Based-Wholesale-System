@@ -1,0 +1,5 @@
+ItemID:         I3247
+SalesID:        SL7713
+Quantity:       12
+Amount:         107.88
+~~~~~

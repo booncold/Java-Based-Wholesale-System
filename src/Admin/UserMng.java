@@ -769,8 +769,9 @@ public class UserMng {
                 Main.transparent, false, 5, false, null, 0,
                 0, 0);
         cancel_delete.addActionListener(_ -> {
+            search.Reset();
             deleting = false;
-            user_list = new User().ListAll();
+            SearchStuff();
             deleting_id.clear();
             view.setEnabled(true);
             add.setEnabled(true);
@@ -795,6 +796,10 @@ public class UserMng {
                     merriweather.deriveFont(Font.PLAIN, 16), mode);
             scrollPane1.UpdateBorder(1, new Color(202, 202, 202), Main.transparent,
                     Main.transparent, Main.transparent, Main.transparent);
+            UpdatePages(list_length);
+            page_counter = Math.min(page_counter, pages.getItemCount());
+            pages.setSelectedIndex(page_counter);
+            UpdateTable(list_length, page_counter);
             delete2.setVisible(false);
             delete1.setVisible(true);
         });
@@ -823,6 +828,7 @@ public class UserMng {
                     false
             );
             if (deleting) {
+                deleting_id.clear();
                 view.setEnabled(false);
                 add.setEnabled(false);
                 modify.setEnabled(false);
@@ -848,6 +854,7 @@ public class UserMng {
                         Main.transparent, Main.transparent, Main.transparent);
                 delete1.setVisible(false);
                 delete2.setVisible(true);
+                delete2.setText("Delete User (0)");
             }
         });
         button_panel2.add(delete1, ii_gbc);

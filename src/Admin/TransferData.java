@@ -14,6 +14,7 @@ import java.awt.event.MouseEvent;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class TransferData {
     private static JFrame parent;
@@ -37,6 +38,7 @@ public class TransferData {
     public static void UpdateUser(User current_user) {
         TransferData.current_user = current_user;
         filter = new User().ListAllWithTypeFilter(current_user.getAccType(), "");
+        filter.removeIf(u -> Objects.equals(u.getUserID(), current_user.getUserID()));
         left_list1 = User.checkSalesRecordByID(current_user.getUserID());
         left_list2 = User.checkPRRecordByID(current_user.getUserID());
         left_list3 = User.checkPORecordByID(current_user.getUserID());

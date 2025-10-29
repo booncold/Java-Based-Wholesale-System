@@ -2,16 +2,16 @@ ItemID:         I3247
 ItemName:       Ah Boon Banana
 UnitPrice:      8.99
 UnitCost:       6.0
-StockCount:     0
+StockCount:     78
 Threshold:      10
 Category:       Fruits
-LastUpdate:     2025-06-01
+LastUpdate:     2025-06-02
 ~~~~~
 ItemID:         I9402
 ItemName:       Brime
 UnitPrice:      1000.0
 UnitCost:       1.0
-StockCount:     10
+StockCount:     19
 Threshold:      0
 Category:       Energy Drink
 LastUpdate:     2025-06-01
@@ -29,7 +29,7 @@ ItemID:         I8448
 ItemName:       Durian
 UnitPrice:      222.0
 UnitCost:       111.0
-StockCount:     0
+StockCount:     9
 Threshold:      0
 Category:       Fruits
 LastUpdate:     2025-06-01
@@ -41,7 +41,7 @@ UnitCost:       1.0
 StockCount:     0
 Threshold:      0
 Category:       Snacks
-LastUpdate:     2025-06-01
+LastUpdate:     2025-06-02
 ~~~~~
 ItemID:         I7951
 ItemName:       Tempura Don
@@ -60,4 +60,13 @@ StockCount:     11
 Threshold:      0
 Category:       Meal Box
 LastUpdate:     2025-06-01
+~~~~~
+ItemID:         I4812
+ItemName:       Chicken Banana12
+UnitPrice:      12.0
+UnitCost:       11.0
+StockCount:     10000
+Threshold:      12
+Category:       Skibidi
+LastUpdate:     2025-06-02
 ~~~~~

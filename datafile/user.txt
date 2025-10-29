@@ -46,7 +46,7 @@ Email:          ad123@gmail.com
 Phone:          0151240129
 AccType:        Sales Manager
 DateOfRegis:    2025-03-31
-RememberMe:     1
+RememberMe:     0
 ~~~~~
 UserID:         SM1253724128
 Username:       sm123
@@ -86,5 +86,25 @@ Email:          fm123@gmail.com
 Phone:          0145323423
 AccType:        Finance Manager
 DateOfRegis:    2025-03-31
+RememberMe:     0
+~~~~~
+UserID:         PM1155635425
+Username:       sm12345677
+Password:       wegwe1!Q
+FullName:       wdfdsfwfwwe
+Email:          ss@dsdds.sss
+Phone:          0124579876
+AccType:        Purchase Manager
+DateOfRegis:    2025-06-02
+RememberMe:     0
+~~~~~
+UserID:         FM4650604091
+Username:       greggregreg
+Password:       23433!5!@eW
+FullName:       rgregregregreg
+Email:          ewre@frw.wfw
+Phone:          0125343754
+AccType:        Finance Manager
+DateOfRegis:    2025-06-03
 RememberMe:     0
 ~~~~~

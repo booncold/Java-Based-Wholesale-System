@@ -42,7 +42,7 @@ public class Main {
             }
 
             JFrame main_frame = new JFrame();
-            main_frame.setMinimumSize(new Dimension(1330, 780));
+            main_frame.setMinimumSize(new Dimension(1280, 720));
             main_frame.setTitle("OWSB Automated Purchase Order Management System");
             main_frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             main_frame.setLocationRelativeTo(null);
